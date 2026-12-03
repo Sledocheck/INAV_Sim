@@ -1,0 +1,13 @@
+{
+  "center_lat": 44.862498,
+  "center_lon": 37.623554,
+  "width_m": 2600.577397292188,
+  "height_m": 2600.577397292188,
+  "meters_per_pixel": 0.42327106075719206,
+  "zoom": 18,
+  "size_px": 6144,
+  "source": "Esri World Imagery",
+  "attribution": "Esri, Maxar, Earthstar Geographics",
+  "image": "novorossiysk_z18.jpg",
+  "north_up": true
+}

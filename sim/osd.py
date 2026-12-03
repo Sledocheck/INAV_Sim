@@ -11,7 +11,7 @@ import threading
 import time
 from pathlib import Path
 
-from PySide6.QtCore import QPoint, QRect, Qt
+from PySide6.QtCore import QPoint, QRect, QRectF, Qt
 from PySide6.QtGui import QColor, QImage, QPainter, QPixmap
 
 # Размеры экранов INAV (MSP_DP_OPTIONS)
@@ -152,8 +152,7 @@ class OsdRenderer:
         return pm
 
     def draw(self, p: QPainter, w: int, h: int, snap, scale: float = 1.0,
-             stale: bool = False) -> None:
-        cols, rows, grid, attr, _last, _frames = snap
+             stale: bool = False) -> None:        cols, rows, grid, attr, _last, _frames = snap
         if not self._ok or cols <= 0 or rows <= 0:
             return
         cell_h = max(8.0, (h / float(rows)) * max(0.5, float(scale)))
@@ -192,6 +191,14 @@ class OsdRenderer:
             p.drawText(QRect(0, int(y0 + total_h), w, int(cell_h)),
                        Qt.AlignHCenter | Qt.AlignVCenter,
                        "OSD: нет данных от INAV")
+
+    def radar_rect(self, w: int, h: int, scale: float = 1.0) -> QRectF:
+        """Совместимость с FpvView: область миникарты (сейчас не рисуется)."""
+        cell = max(10.0, h / 28.0 * float(scale))
+        size = max(100.0, min(240.0, min(w, h) * 0.22))
+        size *= max(0.5, float(scale))
+        margin = max(6, int(cell * 0.45))
+        return QRectF(w - margin - size, margin, size, size)
 
 
 __all__ = ["OsdScreen", "OsdRenderer", "MODES"]
